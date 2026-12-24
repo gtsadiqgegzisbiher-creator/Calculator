@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="A clean, fast calculator for everyday math." />
+  <title>Nova Calculator — Simple, smart calculations</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="calculator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Nova Calculator home">
+        <span class="brand-mark" aria-hidden="true">N<span>.</span></span>
+        <span>nova<span class="brand-light">calc</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="topbar-label">READY TO CALCULATE</span>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.7 8.7 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="pageTitle">
+      <p class="eyebrow">EVERYDAY MATH, MADE CLEAR</p>
+      <h1 id="pageTitle">Your numbers.<br /><span>Under control.</span></h1>
+      <p class="intro-copy">A focused space for quick calculations, wherever the day takes you.</p>
+    </section>
+
+    <section class="workspace" aria-label="Calculator workspace">
+      <section class="calculator-card" aria-label="Calculator">
+        <div class="calculator-heading">
+          <div><p class="panel-kicker">STANDARD CALCULATOR</p><h2>Calculator</h2></div>
+          <span class="mode-pill"><span></span> Standard</span>
+        </div>
+        <div class="display" aria-live="polite" aria-atomic="true">
+          <div class="expression-line" id="expression" aria-label="Expression">&nbsp;</div>
+          <output class="result-line" id="display" for="expression">0</output>
+          <p class="display-hint" id="displayHint">Enter a calculation</p>
+        </div>
+        <div class="keypad" id="keypad" aria-label="Calculator keypad">
+          <button class="key key-utility" type="button" data-action="clear" aria-label="All clear">AC</button>
+          <button class="key key-utility" type="button" data-action="sign" aria-label="Change sign">+/−</button>
+          <button class="key key-utility" type="button" data-value="%" aria-label="Percent">%</button>
+          <button class="key key-operator" type="button" data-value="÷" aria-label="Divide">÷</button>
+          <button class="key" type="button" data-value="7">7</button><button class="key" type="button" data-value="8">8</button><button class="key" type="button" data-value="9">9</button><button class="key key-operator" type="button" data-value="×" aria-label="Multiply">×</button>
+          <button class="key" type="button" data-value="4">4</button><button class="key" type="button" data-value="5">5</button><button class="key" type="button" data-value="6">6</button><button class="key key-operator" type="button" data-value="−" aria-label="Subtract">−</button>
+          <button class="key" type="button" data-value="1">1</button><button class="key" type="button" data-value="2">2</button><button class="key" type="button" data-value="3">3</button><button class="key key-operator" type="button" data-value="+" aria-label="Add">+</button>
+          <button class="key key-wide" type="button" data-value="0">0</button><button class="key" type="button" data-value="." aria-label="Decimal point">.</button><button class="key key-equals" type="button" data-action="equals" aria-label="Calculate result">=</button>
+        </div>
+        <div class="calculator-footer"><span><kbd>Enter</kbd> calculate</span><span><kbd>Esc</kbd> clear <i></i> <kbd>⌫</kbd> delete</span></div>
+      </section>
+      <aside class="side-panel" aria-label="Calculation history and tips">
+        <section class="history-card">
+          <div class="side-heading"><div><p class="panel-kicker">YOUR RECENT WORK</p><h2>History</h2></div><button class="text-button" type="button" id="clearHistory">Clear all</button></div>
+          <div class="history-list" id="historyList"><div class="empty-history"><span class="history-icon" aria-hidden="true">↗</span><p>Your calculations will appear here.</p><small>Complete a calculation to get started.</small></div></div>
+        </section>
+        <section class="tip-card"><div class="tip-icon" aria-hidden="true">✳</div><div><p class="panel-kicker">QUICK TIP</p><h3>Use your keyboard</h3><p>Type numbers and operators, press Enter to calculate, or Backspace to edit.</p></div></section>
+        <div class="side-note"><span class="side-note-line"></span><p>Designed for clarity.<br />Built for your everyday.</p></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>© <span id="year"></span> NOVA CALC</span><span>Simple tools. Clear thinking.</span></footer>
+  </main>
+</body>
+</html>
