@@ -17,6 +17,14 @@
           text += source[i++];
         }
         if (text === '.') throw new Error('Invalid number');
+        // Support exponent notation produced by JavaScript for very large/small answers.
+        if (/[eE]/.test(source[i] || '')) {
+          text += source[i++];
+          if (source[i] === '+' || source[i] === '-') text += source[i++];
+          const exponentStart = i;
+          while (i < source.length && /[0-9]/.test(source[i])) text += source[i++];
+          if (i === exponentStart) throw new Error('Invalid number exponent');
+        }
         tokens.push({ type: 'number', value: Number(text) });
       } else if ('+-*/()%'.includes(ch)) {
         tokens.push({ type: 'operator', value: ch }); i++;
