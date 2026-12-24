@@ -74,8 +74,10 @@
   }
   function format(value) {
     if (!Number.isFinite(value)) return 'Error';
-    return Number((Object.is(value, -0) ? 0 : value).toPrecision(12))
-      .toLocaleString('en-US', { maximumFractionDigits: 10, useGrouping: true });
+    const rounded = Number((Object.is(value, -0) ? 0 : value).toPrecision(12));
+    // Keep very small, non-zero answers visible instead of rounding them to 0.
+    if (rounded !== 0 && Math.abs(rounded) < 1e-10) return rounded.toExponential(6);
+    return rounded.toLocaleString('en-US', { maximumFractionDigits: 10, useGrouping: true });
   }
   return Object.freeze({ evaluate, format, tokenize });
 });
