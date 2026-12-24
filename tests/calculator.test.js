@@ -20,6 +20,9 @@ test('decimals, unary signs and percentages', () => {
   assert.equal(evaluate('-5+2'), -3);
   assert.equal(evaluate('200*10%'), 20);
   assert.equal(evaluate('50%'), 0.5);
+  assert.equal(evaluate('1e-11'), 1e-11);
+  assert.equal(evaluate('1.5e+3'), 1500);
+  assert.throws(() => evaluate('1e'), /invalid number exponent/i);
 });
 
 test('invalid input and divide-by-zero are rejected', () => {
