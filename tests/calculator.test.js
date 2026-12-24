@@ -34,6 +34,8 @@ test('result formatting removes floating-point noise', () => {
   assert.equal(format(0.30000000000000004), '0.3');
   assert.equal(format(1234567), '1,234,567');
   assert.equal(format(-0), '0');
+  assert.equal(format(1e-11), '1.000000e-11');
+  assert.equal(format(1e-10), '0.0000000001');
 });
 
 test('display operators tokenize correctly', () => {
