@@ -25,3 +25,9 @@ Run tests with Node.js 18+: npm test
 4. Set Output Directory to . (or leave it at the project root) and deploy.
 
 No environment variables or Supabase setup are required.
+
+## Backend and verification
+
+This is a static, browser-only calculator. No Supabase project, database, secrets, or environment variables are needed. User history and theme preference are stored in browser local storage and do not sync between devices.
+
+See [TEST-REPORT.md](TEST-REPORT.md) for automated, browser, and GitHub Actions verification results.
